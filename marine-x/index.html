@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marine X — Shipping ERP</title>
+<meta name="description" content="Marine X is the shipping ERP built for open water: voyages, fleet, weather, crew, maintenance, finance and port calls in one system.">
+<meta name="theme-color" content="#050b14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-loading">
+
+<!-- ============ PRELOADER ============ -->
+<div id="preloader" aria-live="polite">
+  <div class="pre-inner">
+    <p class="pre-kicker">The shipping ERP for open water</p>
+    <h1 class="pre-title">Marine&nbsp;X</h1>
+    <div class="pre-count"><span id="preCount">000</span><small>%</small></div>
+    <button id="enterBtn" class="enter" disabled aria-label="Set sail">
+      <svg class="enter-frame" viewBox="0 0 220 64" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="1" y="1" width="218" height="62" rx="2" id="enterRect"/>
+      </svg>
+      <span class="enter-label">Set sail</span>
+    </button>
+    <p class="pre-hint">Sound on for the full voyage · scroll to sail</p>
+  </div>
+</div>
+
+<!-- blot reveal overlay -->
+<canvas id="blots" aria-hidden="true"></canvas>
+
+<!-- ============ 3D STAGE ============ -->
+<canvas id="stage" aria-label="A container ship crossing the ocean from dawn, through a storm, into night and landfall"></canvas>
+<div id="vignette" aria-hidden="true"></div>
+<div id="flashOverlay" aria-hidden="true"></div>
+
+<!-- ============ TOP BAR ============ -->
+<header class="topbar ui">
+  <a class="brand" href="#top" data-jump="0"><span class="brand-mark">✕</span> Marine&nbsp;X</a>
+  <nav class="top-actions">
+    <button id="soundBtn" class="pill" aria-pressed="true" title="Toggle ambient sound"><span class="eq"><i></i><i></i><i></i></span><span class="pill-txt">Sound</span></button>
+    <a class="pill pill-solid" href="#" data-demo>Book a demo</a>
+  </nav>
+</header>
+
+<!-- ============ CHAPTER RAIL ============ -->
+<nav id="rail" class="ui" aria-label="Chapters"></nav>
+
+<!-- ============ STORY PANELS ============ -->
+<main id="panels" class="ui">
+  <section class="panel panel-intro" data-range="0,0.065">
+    <p class="kicker">Introducing</p>
+    <h2 class="hero">Marine&nbsp;X</h2>
+    <p class="lead">The shipping ERP built for open water.</p>
+    <p class="scroll-cue"><span></span>Scroll to set sail</p>
+  </section>
+
+  <section class="panel" data-range="0.075,0.2" data-ch="0">
+    <p class="kicker">I · Departure</p>
+    <h3>Every voyage begins as a plan.</h3>
+    <p>Voyage estimates, charter parties, bunker plans and cargo intake — drafted, costed and approved in one place before the first line is cast off. Marine X turns a fixture into a voyage in minutes, not email threads.</p>
+  </section>
+
+  <section class="panel" data-range="0.205,0.325" data-ch="1">
+    <p class="kicker">II · Open Water</p>
+    <h3>Your whole fleet, on one horizon.</h3>
+    <p>Live AIS positions, noon reports, speed and consumption against charter warranties, ETA drift flagged the moment it starts. Every vessel, every voyage, one screen ashore and on board.</p>
+  </section>
+
+  <section class="panel" data-range="0.34,0.45" data-ch="2">
+    <p class="kicker">III · The Weather Turns</p>
+    <h3>See the storm before it sees you.</h3>
+    <p>Weather routing overlays, sea-state forecasts and risk alerts sit inside the voyage itself — with the cost of every deviation priced in bunkers, hire and laytime before the master decides.</p>
+  </section>
+
+  <section class="panel panel-storm" data-range="0.465,0.615" data-ch="3">
+    <p class="kicker">IV · Rough Seas</p>
+    <h3>When the sea gets rough, the system holds.</h3>
+    <p>Crew rosters, rest hours, ISM and MLC compliance, incident and near-miss reports — captured on board even with no signal and synced the moment the satellite link returns. Nothing is lost to the weather.</p>
+  </section>
+
+  <section class="panel" data-range="0.645,0.78" data-ch="4">
+    <p class="kicker">V · Night Watch</p>
+    <h3>The work never sleeps. Neither does Marine X.</h3>
+    <p>Planned maintenance by running hours, spares and requisitions, stores and procurement, laytime and demurrage, freight and hire invoicing — the back office keeps its own watch through the night.</p>
+  </section>
+
+  <section class="panel" data-range="0.795,0.9" data-ch="5">
+    <p class="kicker">VI · Landfall</p>
+    <h3>Every port call, already arranged.</h3>
+    <p>Port agents, disbursement accounts, berth windows, bills of lading and cargo documents are waiting before the pilot boards. Arrival is a formality, not a fire drill.</p>
+  </section>
+
+  <section class="panel panel-end" data-range="0.92,1.01">
+    <p class="kicker">Marine X</p>
+    <h3 class="end-quote">“Every fleet believes the storm won’t find it.”</h3>
+    <p class="end-sub">Marine X makes sure it doesn’t matter when it does.</p>
+    <div class="end-actions">
+      <a class="btn btn-solid" href="#" data-demo>Book a demo</a>
+      <button class="btn" id="againBtn">Sail again ↺</button>
+    </div>
+    <p class="end-foot">© <span id="year"></span> Marine X · Shipping ERP</p>
+  </section>
+</main>
+
+<!-- ============ HUD (live telemetry) ============ -->
+<aside id="hud" class="ui" aria-hidden="true">
+  <div class="hud-row"><b>MX AURORA</b><span>IMO 9784512</span></div>
+  <div class="hud-row"><span id="hudPos">23°14′N 061°02′W</span></div>
+  <div class="hud-grid">
+    <div><small>SOG</small><span id="hudSog">14.2 kn</span></div>
+    <div><small>Wind</small><span id="hudWind">3 Bft</span></div>
+    <div><small>Swell</small><span id="hudSwell">0.8 m</span></div>
+    <div><small>Local</small><span id="hudTime">05:40</span></div>
+  </div>
+  <div class="hud-bar"><i id="hudProg"></i></div>
+</aside>
+
+<!-- ============ VESSEL CARD ============ -->
+<button id="vesselCard" class="ui" aria-haspopup="dialog">
+  <span class="vc-thumb" aria-hidden="true"></span>
+  <span class="vc-txt">
+    <b>MX Aurora</b>
+    <small>14,000 TEU · Singapore → Rotterdam</small>
+    <em>Open vessel file →</em>
+  </span>
+</button>
+
+<!-- ============ MODAL ============ -->
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <article class="modal-card">
+    <button class="modal-close" data-close aria-label="Close">✕</button>
+    <figure class="modal-fig"><img id="modalImg" alt=""><figcaption id="modalCap"></figcaption></figure>
+    <div class="modal-body">
+      <p class="kicker" id="modalKicker"></p>
+      <h3 id="modalTitle"></h3>
+      <p id="modalText"></p>
+      <ul id="modalList"></ul>
+      <div class="modal-actions">
+        <button class="btn btn-solid" id="modalGo">Sail to this chapter</button>
+      </div>
+    </div>
+  </article>
+</div>
+
+<!-- custom cursor -->
+<div id="cursor" aria-hidden="true"><span class="cur-dot"></span><span class="cur-label"></span></div>
+
+<div id="scroller" aria-hidden="true"></div>
+
+<noscript><div class="noscript">Marine X needs JavaScript and WebGL to sail. <br>The shipping ERP for open water.</div></noscript>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
